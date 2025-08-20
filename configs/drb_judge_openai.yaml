@@ -1,0 +1,37 @@
+# configs/drb_judge_openai.yaml
+# DRB judge configuration for OpenAI-compatible API
+
+# Judge Model Configuration
+judge_model: "Qwen2.5-14B-Instruct"
+fact_model: "Qwen2.5-14B-Instruct"
+
+# API Configuration
+judge_base_url: "${JUDGE_BASE_URL}"  # Set via environment variable
+judge_api_key: "${JUDGE_API_KEY}"    # Set via environment variable
+
+# Generation Parameters
+temperature: 0.1  # Low temperature for consistent judging
+max_tokens: 4096
+timeout: 600  # 10 minutes
+
+# Evaluation Configuration
+evaluation_dimensions:
+  - comprehensiveness
+  - insight
+  - instruction_following
+  - readability
+
+# Scoring Configuration
+score_scale: "0-1"  # 0.0 to 1.0 normalized scores
+aggregation_method: "weighted_average"
+
+# Language Support
+supported_languages:
+  - "en"  # English
+  - "zh"  # Chinese
+
+# Quality Controls
+max_retries: 3
+retry_delay: 5  # seconds
+enable_score_validation: true
+min_response_length: 50
